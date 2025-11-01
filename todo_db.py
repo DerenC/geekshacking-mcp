@@ -5,7 +5,9 @@ import os, json
 class TodoDB:
   def __init__(self, db_file = 'tasks.json'):
     self.db = {}
-    self.db_file = db_file
+    # Use absolute path based on the script's location
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    self.db_file = os.path.join(script_dir, db_file)
 
     self.read_db()
 
